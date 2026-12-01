@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>¿Qué taller le conviene?</title>
+<style>
+:root{--bg:#fbf5ec;--card:#fff;--fg:#222831;--head:#1f3a5f;--acc:#b8472b;--line:#e5d9c8;--soft:#f3e9da;--warn:#fdecea;--warnfg:#8f1d14;--on:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a24;--card:#1c2634;--fg:#e8ecf2;--head:#b9d2f5;--acc:#f08a6c;--line:#33425a;--soft:#243044;--warn:#3b1c1a;--warnfg:#ffc4bd;--on:#131a24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131a24;--card:#1c2634;--fg:#e8ecf2;--head:#b9d2f5;--acc:#f08a6c;--line:#33425a;--soft:#243044;--warn:#3b1c1a;--warnfg:#ffc4bd;--on:#131a24;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding-block:24px;padding-left:16px;padding-right:16px}
+h1{color:var(--head);font-size:28px;line-height:1.2;margin:4px 0 8px}h2{color:var(--head);font-size:20px;margin:28px 0 8px}h3{margin:0;color:var(--head);font-size:17px}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:8px;margin:0 0 12px;padding:12px 14px;min-width:0}
+legend{float:left;width:100%;margin-bottom:8px;font-weight:600}
+.opts{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.opts label:has(:checked){background:var(--soft);border-color:var(--acc)}
+button{background:var(--acc);color:var(--on);border:0;border-radius:6px;padding:12px 18px;font:600 16px system-ui;cursor:pointer;margin:4px 8px 4px 0}
+.item{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.bar{height:10px;background:var(--soft);border-radius:5px;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.tag{font-weight:700;color:var(--acc)}.warn{background:var(--warn);color:var(--warnfg);border-radius:8px;padding:14px;margin:16px 0;font-weight:600}
+.promo{border:2px solid var(--acc);background:var(--card);border-radius:8px;padding:14px;margin:14px 0;text-align:center}.promo b{font-size:22px;color:var(--head)}
+textarea{width:100%;box-sizing:border-box;height:200px;margin-top:8px}p{margin:6px 0}
+</style>
+<main>
+<div class="tag">Consultorio Habilidades Emocionales</div>
+<h1>¿Qué taller le conviene a su hijo o hija?</h1>
+<p>Para padres de adolescentes. Responda pensando en <b>las últimas 4 semanas</b>. Son 21 situaciones y toma unos 5 minutos. Para dos hijos, haga el test una vez por cada uno.</p>
+<p>Es una orientación para elegir taller, <b>no es un diagnóstico</b>. Sus respuestas no se guardan ni se envían.</p>
+<form id="f" novalidate><div id="qs"></div><p id="err" class="tag" role="alert"></p><button type="submit">Ver informe</button></form>
+<section id="rep" hidden></section>
+</main>
+<script>
+const W=[
+{n:"Enfrentando el miedo social",h:"Martes, jueves y sábados, 16:00 a 18:00",s:"las situaciones sociales",q:["Evita participar, exponer o preguntar en clase por vergüenza.","Le cuesta iniciar conversaciones o hacer amigos.","Se preocupa mucho por lo que otros pensarán de él o ella."]},
+{n:"Cómo enfrentar el sufrimiento",h:"Lunes, miércoles y viernes, 10:30 a 12:30",s:"el dolor emocional que carga",q:["Se le nota un malestar o dolor emocional que dura varios días.","Parece cargar con algo del pasado que todavía le afecta.","Guarda lo que le duele hasta que explota o se aísla."]},
+{n:"Explorando tus emociones",h:"Lunes, miércoles y viernes, 08:00 a 10:00",s:"el conocimiento de sus emociones",q:["Le cuesta decir qué siente o responde «no sé» o «nada».","Niega o justifica lo que siente, aunque se le note.","Actúa o habla sin pensar en las consecuencias."]},
+{n:"Cómo enfrentar situaciones difíciles",h:"Lunes, miércoles y viernes, 14:00 a 16:00",s:"las pérdidas, heridas y presiones",q:["Ha vivido una pérdida o un cambio fuerte (duelo, separación, mudanza) que le cuesta asimilar.","Un rechazo, burla o decepción le sigue afectando.","Se muestra estresado: duerme mal, está tenso o se siente sobrepasado."]},
+{n:"Psicoanalizándome a través de las películas",h:"Lunes, miércoles y viernes, 16:00 a 18:30",s:"la empatía y las relaciones",q:["Le cuesta ponerse en el lugar de los demás o compartir.","Tiene dificultad para cuidar relaciones sanas o respetar límites.","Aprovecha poco su tiempo y le motivaría aprender a través de películas."]},
+{n:"Cómo enfrentar emociones difíciles",h:"Martes, jueves y sábados, 10:00 a 12:00",s:"el miedo, la tristeza, el enojo y la frustración",q:["Reacciona con enojo, gritos o portazos.","Se frustra y abandona cuando algo no le sale.","El miedo o la tristeza le impiden hacer cosas de su día a día."]},
+{n:"Cómo prestar atención en clases",h:"Martes, jueves y sábados, 14:00 a 16:00",s:"la atención y las tareas",q:["Se distrae con facilidad en clase o al estudiar.","Deja tareas incompletas o las pospone.","Sus notas o los comentarios de profesores muestran problemas de concentración."]}];
+const A=["Nunca","A veces","Seguido","Casi siempre"];
+const field=(name,text,opts)=>`<fieldset><legend>${text}</legend><div class="opts">${opts.map(([v,l])=>`<label><input type="radio" name="${name}" id="${name}_${v}" value="${v}">${l}</label>`).join("")}</div></fieldset>`;
+let html=field("edad","Edad de su hijo o hija",[["a","13 a 15"],["b","16 a 18"],["c","Otra edad"]]),k=0;
+for(let j=0;j<3;j++)W.forEach((w,i)=>{html+=field(`q${i}_${j}`,`${++k}. ${w.q[j]}`,A.map((l,v)=>[v,l]))});
+html+="<h2>Una pregunta de seguridad</h2>"+field("r","¿Ha hablado de querer morir o de hacerse daño, o ha visto señales de autolesión?",[["no","No"],["ns","No estoy seguro"],["si","Sí"]]);
+qs.innerHTML=html;
+f.addEventListener("submit",e=>{e.preventDefault();
+const d=new FormData(f),miss=[...qs.querySelectorAll("fieldset")].filter(s=>!s.querySelector(":checked"));
+if(miss.length){err.textContent=`Faltan ${miss.length} respuestas. Le llevamos a la primera.`;miss[0].scrollIntoView({block:"center"});miss[0].querySelector("input").focus();return}
+err.textContent="";
+const res=W.map((w,i)=>{const s=[0,1,2].reduce((t,j)=>t+Number(d.get(`q${i}_${j}`)),0),pct=Math.round(s/9*100);return{...w,pct,l:pct>=67?"Alta":pct>=34?"Media":"Baja"}}).sort((a,b)=>b.pct-a.pct);
+const risk=d.get("r")!=="no",top=res.filter(x=>x.pct===res[0].pct);
+const warn=risk?"Atención: antes de elegir un taller, busque hoy una evaluación individual con un profesional de salud mental. Si hay peligro inmediato, no deje solo a su hijo o hija y acuda a un servicio de emergencia.":"";
+let sum=res[0].pct<34?"Ningún área aparece con relevancia media o alta. Puede elegir según el interés de su hijo o hija o pedir una orientación en el consultorio.":top.length>1?`Hay un empate en primer lugar: ${top.map(x=>x.n).join(" y ")}. Converse con su hijo o hija para elegir.`:`El taller más relevante es «${res[0].n}», porque sus respuestas señalan más necesidad en ${res[0].s}.`;
+const age=d.get("edad")==="c"?"Los talleres están pensados para adolescentes. Consulte en el consultorio si corresponde a su edad.":"";
+const text=["Informe de orientación - Consultorio Habilidades Emocionales",warn,sum,age,"",...res.map((x,i)=>`${i+1}. ${x.n}: relevancia ${x.l} (${x.pct}%)\n   ${x.h}`),"","Es una orientación, no un diagnóstico.","","Inversión: 340 Bs por taller. ¡Inscripciones abiertas!"].filter((x,i)=>x!==""||i>3).join("\n");
+rep.innerHTML=`<h2 tabindex="-1" id="rt">Su informe</h2><p>Talleres en orden de necesidad, del resultado más alto al más bajo.</p>${warn?`<div class="warn">${warn}</div>`:""}<p>${sum}</p>${age?`<p>${age}</p>`:""}`+res.map((x,i)=>`<div class="item"><h3>${i+1}. ${x.n}</h3><div class="bar"><i style="width:${x.pct}%"></i></div><p><span class="tag">Relevancia ${x.l}</span> · ${x.pct}%</p><p>${x.h}</p></div>`).join("")+`<p>El porcentaje refleja con qué frecuencia observa las situaciones de cada taller. Converse el resultado con su hijo o hija antes de inscribirle.</p><div class="promo"><b>Inversión: 340 Bs por taller</b><p>¡Inscripciones abiertas!<br>Consultorio Habilidades Emocionales</p></div><button type="button" id="cp">Copiar informe</button><button type="button" id="again">Empezar de nuevo</button><p id="msg" role="status"></p><textarea id="ta" hidden readonly></textarea>`;
+rep.hidden=false;rt.focus();rt.scrollIntoView();
+cp.onclick=()=>{const fail=()=>{ta.hidden=false;ta.value=text;ta.select();msg.textContent="Mantenga presionado el texto seleccionado para copiarlo."};
+try{navigator.clipboard.writeText(text).then(()=>msg.textContent="Informe copiado. Ya puede pegarlo en WhatsApp.",fail)}catch(_){fail()}};
+again.onclick=()=>{f.reset();rep.hidden=true;scrollTo(0,0)};
+});
+</script>
+
+</body></html>
